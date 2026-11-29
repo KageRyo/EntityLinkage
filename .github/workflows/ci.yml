@@ -31,13 +31,13 @@ jobs:
           version: "0.13.5"
 
       - name: Install locked development dependencies
-        run: uv sync --locked --all-groups
+        run: uv sync --locked --no-build --all-groups
 
       - name: Lint, format, and test
         run: |
-          uv run --locked ruff check .
-          uv run --locked ruff format --check .
-          uv run --locked pytest
+          uv run --locked --no-sync --no-build ruff check .
+          uv run --locked --no-sync --no-build ruff format --check .
+          uv run --locked --no-sync --no-build pytest
 
       - name: Build wheel and source distribution
         run: uv build
