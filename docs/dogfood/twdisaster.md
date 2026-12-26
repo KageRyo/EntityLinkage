@@ -11,9 +11,9 @@ This structure does not provide an independent source-specific event label for E
 
 ## Read-only title comparison
 
-As a narrow diagnostic, source titles were compared with event names and declared aliases using NFKC normalization, Unicode case folding, and whitespace collapse. One source title exactly matched a canonical event name or alias; that event/source pair was already present in `event_sources.csv`. A substring scan found 36 source titles containing at least one normalized event name or alias; 32 of the resulting event/source pairs were already in the published relationship table. These are candidate-text observations only: substring containment does not establish identity, and the existing crosswalk cannot serve as independent confirmation.
+Source titles were compared with event names and declared aliases using NFKC normalization, Unicode case folding, and whitespace collapse. One source title exactly matched a canonical event name or alias; that event/source pair was already present in `event_sources.csv`. A substring scan found 36 source titles containing at least one normalized event name or alias; 32 of the resulting event/source pairs were already in the published relationship table. A shared substring does not mean that a title and an event match, and the existing crosswalk cannot confirm it independently.
 
-No source rows were copied into this repository, no aliases or mappings were invented, and no private implementation details were inspected. This dataset therefore is not claimed as a TWDisaster dogfood validation. The examples in this project remain fully synthetic. Reassess only if TWDisaster publishes source-specific event identity labels independent of its observation and event-source mappings.
+No source rows were copied into this repository, no aliases or mappings were invented, and no private implementation details were inspected. This project has therefore not been validated on TWDisaster, and all of its examples are synthetic. Reassess only if TWDisaster publishes source-specific event identity labels independent of its observation and event-source mappings.
 
 ## Sources
 
