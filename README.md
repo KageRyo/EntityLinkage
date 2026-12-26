@@ -1,15 +1,15 @@
 # EntityLinkage
 
-EntityLinkage is a small Python library and command-line tool for linking external records to a canonical set of entities. It makes conservative, explainable decisions from configured identity rules and preserves ambiguity and missing data for review.
+EntityLinkage is a small Python library and command-line tool for linking external records to a canonical set of entities. It matches records with the identity rules you configure, gives a reason for every result, and leaves ambiguous or missing data for you to review.
 
 > EntityLinkage grew out of identity-matching rules used in a multi-source data pipeline.
 
-## Decisions stay conservative
+## Match results
 
-- **`resolved`** — exactly one candidate remains after all configured constraints.
-- **`ambiguous`** — multiple candidates remain; EntityLinkage does not pick one by score or order.
-- **`unresolved`** — no candidate remains. Reason codes distinguish missing identity information from usable values that matched nothing and from constraints that rejected candidates.
-- **`not_applicable`** — the record is explicitly outside the configured entity scope.
+- **`resolved`**: exactly one candidate remains after all configured constraints.
+- **`ambiguous`**: multiple candidates remain; EntityLinkage does not pick one by score or order.
+- **`unresolved`**: no candidate remains. Reason codes distinguish missing identity information from usable values that matched nothing and from constraints that rejected candidates.
+- **`not_applicable`**: the record is explicitly outside the configured entity scope.
 
 EntityLinkage matches records locally, using only the configured identity rules and the aliases declared in the configuration. Every result includes candidate IDs, stable reason codes, and evidence for candidate rules, constraints, and any reviewed override.
 
@@ -87,7 +87,7 @@ entitylinkage inspect RECORD_ID PATH
 
 JSON uses stable key ordering and compact encoding. CSV has the fixed columns `record_id,status,entity_id,candidate_entity_ids,reason_codes,evidence`; structured cells contain canonical JSON and rows end with LF. Reports include the EntityLinkage version and Unicode database version, contain no timestamps or filesystem paths, and are byte-identical for equivalent inputs under the same runtime versions. `inspect` shows the input record, normalized record name, rule evidence, candidate IDs, reasons, and final decision.
 
-Downstream adapters can consume the versioned `linkage.json` contract (`entitylinkage-results-v1`) without calling the Python API. It preserves resolved, ambiguous, unresolved, and not-applicable decisions with their reasons and evidence. Expected-source coverage is a separate concern: missing or ambiguous links alone do not establish a coverage gap.
+Downstream adapters can consume the versioned `linkage.json` contract (`entitylinkage-results-v1`) without calling the Python API. It preserves resolved, ambiguous, unresolved, and not-applicable decisions with their reasons and evidence. It does not measure source coverage: a link can be missing or ambiguous for other reasons.
 
 ## Scope and limitations
 
@@ -95,7 +95,7 @@ EntityLinkage performs deterministic exact matching; it does not infer dates, ap
 
 EntityLinkage can produce mapping evidence for tools such as [EvidenceMatrix](https://github.com/KageRyo/EvidenceMatrix), which analyzes entity-by-source evidence coverage. It does not require or replace EvidenceMatrix. It also does not provide LineageGuard's artifact provenance and chain-of-custody functions.
 
-The public TWDisaster files currently include event-source relationships and observations already connected to events. Those mappings are not independent labels for validating a source-to-event resolver, so this project does not claim a TWDisaster dogfood result or copy TWDisaster data. See the [read-only review](docs/dogfood/twdisaster.md).
+The public TWDisaster files already link sources and observations to events, so they cannot serve as independent labels for testing a source-to-event resolver. This project has not been validated on TWDisaster and copies none of its data. See the [read-only review](docs/dogfood/twdisaster.md).
 
 ## Development
 
